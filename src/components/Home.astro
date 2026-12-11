@@ -1,0 +1,174 @@
+---
+/**
+ * The entire home page, written once and rendered in both languages.
+ * src/pages/index.astro passes lang="lt"; src/pages/en/index.astro passes lang="en".
+ */
+import { person, projects, skills, t, pick } from '../data/site.js';
+
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const url = (p) => {
+  const clean = String(p).replace(/^\/+|\/+$/g, '');
+  const prefix = base.endsWith('/') ? base : base + '/';
+  return clean ? `${prefix}${clean}/` : prefix;
+};
+
+/**
+ * Path to a file in public/. No trailing slash — url() is for routes,
+ * asset() is for files, and mixing them up makes the download 404.
+ */
+const asset = (p) => {
+  const prefix = base.endsWith('/') ? base : base + '/';
+  return prefix + String(p).replace(/^\/+/, '');
+};
+
+/** Case study URL for a project, in the current language. */
+const caseUrl = (slug) =>
+  lang === 'lt' ? url(`projektai/${slug}`) : url(`en/projects/${slug}`);
+
+/** Where the form sends people after a successful submit. */
+const thanksUrl = lang === 'lt' ? url('aciu') : url('en/thank-you');
+const thanksAbsolute = Astro.site
+  ? new URL(thanksUrl, Astro.site).href
+  : thanksUrl;
+---
+
+<!-- ---------------------------------------------------------------- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">{t('hero.kicker', lang)}</p>
+    <h1>{t('hero.title', lang)}</h1>
+    <p class="lede">{t('hero.lede', lang)}</p>
+
+    <div class="hero__actions">
+      <a class="btn" href="#work">{t('hero.cta', lang)}</a>
+      <a class="btn btn--ghost" href={asset(person.cvFile)} download>
+        {t('hero.cv', lang)}
+      </a>
+    </div>
+
+    <div class="hero__meta">
+      <span>{pick(person.location, lang)}</span>
+      <a href={`mailto:${person.email}`}>{person.email}</a>
+      <a href={person.github} rel="noopener">GitHub</a>
+      <a href={person.linkedin} rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- Work -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="kicker">01</p>
+      <h2>{t('work.heading', lang)}</h2>
+      <p class="lede" style="margin-top:0.75rem">{t('work.lede', lang)}</p>
+    </div>
+
+    <div class="cards">
+      {projects.map((project) => (
+        <article class="card">
+          <p class="card__year">{project.year}</p>
+
+          <div>
+            <div class="card__title">
+              <h3><a href={caseUrl(project.slug)}>{pick(project.title, lang)}</a></h3>
+              {project.live && <span class="badge">{t('work.live', lang)}</span>}
+            </div>
+            <p class="card__summary">{pick(project.summary, lang)}</p>
+          </div>
+
+          <div class="card__side">
+            <div class="tags">
+              {project.stack.map((item) => <span class="tag">{item}</span>)}
+            </div>
+            <div class="card__links">
+              <a href={caseUrl(project.slug)}>{t('work.readCase', lang)} →</a>
+              {project.live && (
+                <a href={project.live} rel="noopener">{t('work.visit', lang)} ↗</a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------- About -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="kicker">02</p>
+      <h2>{t('about.heading', lang)}</h2>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <p class="prose">{t('about.body', lang)}</p>
+      </div>
+      <div>
+        <p class="kicker" style="margin-bottom:0.9rem">{t('about.skills', lang)}</p>
+        <div class="tags">
+          {skills.map((skill) => <span class="tag">{skill}</span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------- Contact -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="kicker">03</p>
+      <h2>{t('contact.heading', lang)}</h2>
+      <p class="lede" style="margin-top:0.75rem">{t('contact.lede', lang)}</p>
+    </div>
+
+    <div class="contact-grid">
+      <dl class="contact-list">
+        <div>
+          <dt>{lang === 'lt' ? 'El. paštas' : 'Email'}</dt>
+          <dd><a href={`mailto:${person.email}`}>{person.email}</a></dd>
+        </div>
+        <div>
+          <dt>{lang === 'lt' ? 'Telefonas' : 'Phone'}</dt>
+          <dd><a href={`tel:${person.phoneHref}`}>{person.phone}</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href={person.github} rel="noopener">github.com/Bizuunas</a></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href={person.linkedin} rel="noopener">{person.name}</a></dd>
+        </div>
+      </dl>
+
+      <form class="form" action={person.formAction} method="POST" accept-charset="UTF-8">
+        {/* formsubmit.co configuration. Swap these if you move to another form service. */}
+        <input type="hidden" name="_subject" value={`Message from ${person.name} portfolio`} />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value={thanksAbsolute} />
+        {/* Honeypot. A human never sees this; a bot fills it in and gets ignored. */}
+        <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label>
+          <span class="sr-only">{t('form.name', lang)}</span>
+          <input type="text" name="name" placeholder={t('form.name', lang)} autocomplete="name" required />
+        </label>
+        <label>
+          <span class="sr-only">{t('form.email', lang)}</span>
+          <input type="email" name="email" placeholder={t('form.email', lang)} autocomplete="email" required />
+        </label>
+        <label>
+          <span class="sr-only">{t('form.message', lang)}</span>
+          <textarea name="message" placeholder={t('form.message', lang)} rows="5" required></textarea>
+        </label>
+        <button class="btn" type="submit" style="justify-self:start">{t('form.send', lang)}</button>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,187 @@
+---
+/**
+ * The shell every page sits inside.
+ *
+ * It owns the <head>, the header, the footer and the SEO tags. A page passes in
+ * its title, description, language, and which URL the other language lives at —
+ * that last one is what makes hreflang correct on every page rather than only
+ * on the home page.
+ */
+import { person, t, pick, otherLang } from '../data/site.js';
+import '../styles/site.css';
+
+const {
+  lang = 'lt',
+  title,
+  description,
+  /** Path of this page in the other language, e.g. "en/projects/x" or "" for home. */
+  altPath = '',
+  /** Path of this page in its own language, used for the canonical URL. */
+  selfPath = '',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;                 // "/" or "/repo-name/"
+const siteUrl = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
+
+/** Join the base path with a route, always ending in a slash. */
+const url = (p) => {
+  const clean = String(p).replace(/^\/+|\/+$/g, '');
+  const prefix = base.endsWith('/') ? base : base + '/';
+  return clean ? `${prefix}${clean}/` : prefix;
+};
+/** Absolute URL, for canonical and hreflang tags. */
+const abs = (p) => `${siteUrl}${url(p)}`;
+
+/**
+ * Path to a file in public/ — note it does NOT get a trailing slash.
+ * url() is for routes, asset() is for files. Using url() on a file produces
+ * "favicon.svg/", which 404s.
+ */
+const asset = (p) => {
+  const prefix = base.endsWith('/') ? base : base + '/';
+  return prefix + String(p).replace(/^\/+/, '');
+};
+
+const other = otherLang(lang);
+const ltPath = lang === 'lt' ? selfPath : altPath;
+const enPath = lang === 'en' ? selfPath : altPath;
+
+const nav = [
+  { href: url(lang === 'lt' ? '' : 'en') + '#work', label: t('nav.work', lang) },
+  { href: url(lang === 'lt' ? '' : 'en') + '#about', label: t('nav.about', lang) },
+  { href: url(lang === 'lt' ? '' : 'en') + '#contact', label: t('nav.contact', lang) },
+];
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    {siteUrl && (
+      <>
+        <link rel="canonical" href={abs(selfPath)} />
+        <link rel="alternate" hreflang="lt" href={abs(ltPath)} />
+        <link rel="alternate" hreflang="en" href={abs(enPath)} />
+        <link rel="alternate" hreflang="x-default" href={abs(ltPath)} />
+        <meta property="og:url" content={abs(selfPath)} />
+      </>
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#fbfaf8" />
+
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    {/* Tells search engines who this site is about. */}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: person.name,
+      jobTitle: pick(person.role, lang),
+      email: person.email,
+      telephone: person.phone,
+      url: siteUrl || undefined,
+      address: { '@type': 'PostalAddress', addressLocality: 'Vilnius', addressCountry: 'LT' },
+      sameAs: [person.github, person.linkedin],
+      knowsLanguage: ['lt', 'en'],
+    })} />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">
+      {lang === 'lt' ? 'Pereiti prie turinio' : 'Skip to content'}
+    </a>
+
+    <header class="site-header" data-header>
+      <div class="wrap site-header__inner">
+        <a class="site-header__brand" href={url(lang === 'lt' ? '' : 'en')}>
+          {person.name} <span>— {pick(person.role, lang)}</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label={t('nav.menu', lang)}
+          data-nav-toggle
+          data-label-open={t('nav.menu', lang)}
+          data-label-close={t('nav.close', lang)}
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label={lang === 'lt' ? 'Pagrindinė' : 'Primary'}>
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a class="lang" href={url(altPath)} hreflang={other} lang={other}>
+            {other}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <span>© {new Date().getFullYear()} {person.name}</span>
+        <span>
+          <a href={person.github} rel="noopener">{t('footer.builtWith', lang)}</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu. Kept small and dependency-free on purpose.
+      const header = document.querySelector('[data-header]');
+      const toggle = document.querySelector('[data-nav-toggle]');
+
+      if (header && toggle) {
+        const setOpen = (open) => {
+          header.classList.toggle('is-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute(
+            'aria-label',
+            open ? toggle.dataset.labelClose : toggle.dataset.labelOpen
+          );
+        };
+
+        toggle.addEventListener('click', () =>
+          setOpen(!header.classList.contains('is-open'))
+        );
+
+        // Close after following a link, and on Escape.
+        header.querySelectorAll('.nav a').forEach((a) =>
+          a.addEventListener('click', () => setOpen(false))
+        );
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setOpen(false);
+        });
+        // Reset when the layout goes back to desktop.
+        window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => {
+          if (e.matches) setOpen(false);
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t } from '../../data/site.js';
+const lang = 'en';
+const base = import.meta.env.BASE_URL;
+const home = base.endsWith('/') ? base + 'en/' : base + '/en/';
+---
+<Base lang={lang} title={`${t('thanks.title', lang)} — Kostas Bizevičius`}
+      description={t('thanks.body', lang)} selfPath="en/thank-you" altPath="aciu">
+  <div class="wrap centred">
+    <p class="kicker">{t('thanks.title', lang)}</p>
+    <h1>{t('thanks.body', lang)}</h1>
+    <p><a class="btn" href={home}>{t('thanks.back', lang)}</a></p>
+  </div>
+</Base>

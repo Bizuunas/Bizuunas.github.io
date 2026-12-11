@@ -1,0 +1,28 @@
+---
+/**
+ * One page per project, generated from the `projects` array in src/data/site.js.
+ * getStaticPaths tells Astro which URLs to build at compile time.
+ */
+import Base from '../../layouts/Base.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
+import { projects, pick } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const lang = 'lt';
+---
+<Base
+  lang={lang}
+  title={`${pick(project.title, lang)} — Kostas Bizevičius`}
+  description={pick(project.summary, lang)}
+  selfPath={`projektai/${project.slug}`}
+  altPath={`en/projects/${project.slug}`}
+>
+  <CaseStudy project={project} lang={lang} />
+</Base>

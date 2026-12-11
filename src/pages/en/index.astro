@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { person, pick } from '../../data/site.js';
+
+const lang = 'en';
+---
+<Base
+  lang={lang}
+  title={`${person.name} — ${pick(person.role, lang)} in Vilnius`}
+  description="Junior front-end and full-stack developer in Vilnius. Two live business websites, Astro, React, Node.js. See the work and get in touch."
+  selfPath="en"
+  altPath=""
+>
+  <Home lang={lang} />
+</Base>
