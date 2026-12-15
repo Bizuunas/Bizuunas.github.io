@@ -46,8 +46,8 @@ export const ui = {
     en: 'I build and ship real websites.',
   },
   'hero.lede': {
-    lt: 'Per pastaruosius metus suprojektavau, sukūriau ir paleidau du veikiančius verslo tinklalapius — nuo HTML iki struktūrinių duomenų, dvikalbio maršrutizavimo ir konversijų sekimo. Ieškau junior front-end arba full-stack pozicijos.',
-    en: 'Over the past year I designed, built and shipped two live business websites — from markup through structured data, bilingual routing and conversion tracking. Looking for a junior front-end or full-stack role.',
+    lt: 'Kuriu ir prižiūriu verslo tinklalapius Vilniuje — nuo struktūros ir kodo iki struktūrinių duomenų, dvikalbio maršrutizavimo ir konversijų sekimo. Du iš jų veikia internete šiandien.',
+    en: 'I design, build and maintain business websites in Vilnius — from structure and markup through structured data, bilingual routing and conversion tracking. Two of them are live today.',
   },
   'hero.cta': { lt: 'Peržiūrėti darbus', en: 'See the work' },
   'hero.cv': { lt: 'Atsisiųsti CV', en: 'Download CV' },
@@ -63,15 +63,15 @@ export const ui = {
 
   'about.heading': { lt: 'Apie mane', en: 'About' },
   'about.body': {
-    lt: 'Baigiau 492 valandų full-stack JavaScript kursą Vilnius Coding School, atlikau praktiką NordVPN, kur perkėliau ir sukūriau kelis šimtus puslapių su Storyblok ir WordPress, o vėliau devynis mėnesius skaitmeninėje agentūroje vedžiau klientų projektus nuo užduoties iki perdavimo. Šiuo metu studijuoju multimediją ir kompiuterinį dizainą Vilnius Tech trečiame kurse ir kuriu savo projektus.',
-    en: 'I completed a 492-hour full-stack JavaScript course at Vilnius Coding School, interned at NordVPN migrating and building several hundred pages across Storyblok and WordPress, then spent nine months at a digital agency running client web projects from brief to sign-off. I am now in my third year of Multimedia and Computer Design at Vilnius Tech, building my own projects.',
+    lt: 'Baigiau 492 valandų full-stack JavaScript kursą Vilnius Coding School, atlikau praktiką NordVPN, kur perkėliau ir sukūriau kelis šimtus puslapių su Storyblok ir WordPress, o vėliau devynis mėnesius skaitmeninėje agentūroje vedžiau klientų projektus nuo užduoties iki perdavimo. Studijuoju multimediją ir kompiuterinį dizainą Vilnius Tech ir nuolat kuriu savo projektus.',
+    en: 'I completed a 492-hour full-stack JavaScript course at Vilnius Coding School, interned at NordVPN migrating and building several hundred pages across Storyblok and WordPress, then spent nine months at a digital agency running client web projects from brief to sign-off. I study Multimedia and Computer Design at Vilnius Tech and keep building projects of my own.',
   },
   'about.skills': { lt: 'Technologijos', en: 'Technologies' },
 
   'contact.heading': { lt: 'Susisiekime', en: 'Get in touch' },
   'contact.lede': {
-    lt: 'Ieškau junior pozicijos Vilniuje arba nuotoliniu būdu. Parašykite — atsakau per parą.',
-    en: 'Looking for a junior role in Vilnius or remote. Write to me — I reply within a day.',
+    lt: 'Turite projektą, klausimą ar norite pasitarti? Parašykite — atsakau per parą.',
+    en: 'Have a project, a question, or just want to talk it through? Write to me — I reply within a day.',
   },
   'form.name': { lt: 'Vardas', en: 'Name' },
   'form.email': { lt: 'El. paštas', en: 'Email' },
@@ -98,10 +98,6 @@ export const ui = {
     en: 'There is nothing at this address. The link may have changed.',
   },
 
-  'footer.builtWith': {
-    lt: 'Sukurta su Astro. Kodas — GitHub.',
-    en: 'Built with Astro. Source on GitHub.',
-  },
 };
 
 /** The skills shown in the About section. */
