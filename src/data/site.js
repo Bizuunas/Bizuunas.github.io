@@ -59,8 +59,8 @@ export const ui = {
 
   'about.heading': { lt: 'Apie mane', en: 'About' },
   'about.body': {
-    lt: 'Baigiau 492 valandų full-stack JavaScript kursą Vilnius Coding School, atlikau praktiką NordVPN, kur perkėliau ir sukūriau kelis šimtus puslapių su Storyblok ir WordPress, o vėliau devynis mėnesius skaitmeninėje agentūroje vedžiau klientų projektus nuo užduoties iki perdavimo. Šiuo metu studijuoju multimediją ir kompiuterinį dizainą Vilnius Tech antrame kurse ir kuriu savo projektus.',
-    en: 'I completed a 492-hour full-stack JavaScript course at Vilnius Coding School, interned at NordVPN migrating and building several hundred pages across Storyblok and WordPress, then spent nine months at a digital agency running client web projects from brief to sign-off. I am now in my second year of Multimedia and Computer Design at Vilnius Tech, building my own projects.',
+    lt: 'Baigiau 492 valandų full-stack JavaScript kursą Vilnius Coding School, atlikau praktiką NordVPN, kur perkėliau ir sukūriau kelis šimtus puslapių su Storyblok ir WordPress, o vėliau devynis mėnesius skaitmeninėje agentūroje vedžiau klientų projektus nuo užduoties iki perdavimo. Šiuo metu studijuoju multimediją ir kompiuterinį dizainą Vilnius Tech trečiame kurse ir kuriu savo projektus.',
+    en: 'I completed a 492-hour full-stack JavaScript course at Vilnius Coding School, interned at NordVPN migrating and building several hundred pages across Storyblok and WordPress, then spent nine months at a digital agency running client web projects from brief to sign-off. I am now in my third year of Multimedia and Computer Design at Vilnius Tech, building my own projects.',
   },
   'about.skills': { lt: 'Technologijos', en: 'Technologies' },
 
