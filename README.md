@@ -42,6 +42,25 @@ every page links to its own translation, not just to the home page.
 Adding a project means appending one object to `projects`. The home page grid and both
 case study pages are generated from it.
 
+## Security and privacy
+
+GitHub Pages serves static files and cannot send HTTP response headers, so the
+Content-Security-Policy is declared as a `<meta http-equiv>` in `Base.astro`.
+That covers most of what matters here — only same-origin scripts, styles, fonts
+and images load, and the contact form may only post to formsubmit.co.
+
+Two limits worth knowing:
+
+- `frame-ancestors` is ignored in a meta CSP, and `X-Frame-Options` needs a real
+  header. The site can therefore be framed by another page. Fixing that means
+  moving to a host that sets headers (Netlify, Cloudflare Pages), not more markup.
+- `style-src` allows `'unsafe-inline'` because a few elements use `style=` attributes.
+  Scripts do not: `nav.js` lives in `public/` precisely so `script-src` can stay `'self'`.
+
+Fonts are self-hosted via `@fontsource-variable/inter`. No request leaves the
+origin, so no visitor IP reaches Google — which also keeps the site GDPR-clean
+without a cookie banner, since nothing is tracked and nothing is stored.
+
 ## Notes
 
 `url()` builds a route and ends it with a slash; `asset()` points at a file in `public/`

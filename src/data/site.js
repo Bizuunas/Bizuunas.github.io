@@ -166,7 +166,7 @@ export const projects = [
     year: '2026',
     title: { lt: 'Vila Tola', en: 'Vila Tola' },
     summary: {
-      lt: 'Dvikalb\u0117 poilsio nam\u0173 netoli Vilniaus svetain\u0117. Veikian\u010di\u0105 versij\u0105 perku\u0440iu i\u0161 naujo su Astro, turinio kolekcijomis ir savos gamybos kain\u0173 skai\u010diuokle.',
+      lt: 'Dvikalb\u0117 poilsio nam\u0173 netoli Vilniaus svetain\u0117. Veikian\u010di\u0105 versij\u0105 perkuriu i\u0161 naujo su Astro, turinio kolekcijomis ir savos gamybos kain\u0173 skai\u010diuokle.',
       en: 'A bilingual site for a holiday house near Vilnius. I am rebuilding the live version on Astro, with content collections and a pricing calculator written from scratch.',
     },
     stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'Zod', 'Intl API'],
