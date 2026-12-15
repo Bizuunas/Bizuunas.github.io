@@ -22,8 +22,12 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/kostas-bizevicius-4972342b4',
   location: { lt: 'Vilnius, Lietuva', en: 'Vilnius, Lithuania' },
   role: { lt: 'Front-end / full-stack kūrėjas', en: 'Front-end / full-stack developer' },
-  /** Where the contact form posts. Swap for your own formsubmit.co address or Formspree ID. */
-  formAction: 'https://formsubmit.co/kbizevicius@gmail.com',
+  /**
+   * Where the contact form posts. This is the FormSubmit alias for
+   * kbizevicius@gmail.com — it behaves identically but keeps the address out of
+   * the page source. See CONTACT-FORM.md.
+   */
+  formAction: 'https://formsubmit.co/2d623b0861b4357cfa792243eaea4605',
   /** Put your exported CV PDF at public/files/ and update the filename here. */
   cvFile: 'files/Kostas-Bizevicius-CV.pdf',
 };

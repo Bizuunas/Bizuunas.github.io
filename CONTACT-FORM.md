@@ -7,8 +7,14 @@ receives the POST and emails it on.
 Configured in `src/data/site.js`:
 
 ```js
-formAction: 'https://formsubmit.co/kbizevicius@gmail.com',
+formAction: 'https://formsubmit.co/2d623b0861b4357cfa792243eaea4605',
 ```
+
+That string is FormSubmit's alias for kbizevicius@gmail.com. It behaves exactly
+like the address but keeps it out of the form markup. It is meant to be public —
+it sits in the HTML of every page — so it is not a secret, but it is the only
+thing identifying where the form delivers. If it is ever abused, request a new
+one from FormSubmit and change this single line.
 
 ## Activate it before relying on it — this is required
 
@@ -48,10 +54,11 @@ already stops most bots, so you can skip it by adding this field in
 
 Fewer people abandon the form, slightly more spam. Your call.
 
-**The address is visible in the page source.** It is also printed in the contact
-list and used in a `mailto:` link, so hiding it in the form would achieve nothing.
-If spam ever becomes a problem, FormSubmit issues a random alias that works the
-same way without exposing the address — swap it into `formAction`.
+**The form no longer exposes the address** — it posts to the alias above. The
+address is still printed in the contact list and used in a `mailto:` link, which
+is deliberate: people need a way to write to you directly. If those ever attract
+scrapers, the usual fix is to render the address with JavaScript rather than to
+remove it.
 
 ## Moving to a different service
 
