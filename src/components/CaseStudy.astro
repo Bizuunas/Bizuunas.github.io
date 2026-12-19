@@ -15,6 +15,12 @@ const url = (p) => {
 };
 
 const backUrl = (lang === 'lt' ? url('') : url('en')) + '#work';
+
+// A file in public/ – no trailing slash (see README: url() vs asset()).
+const asset = (p) => (base.endsWith('/') ? base : base + '/') + String(p).replace(/^\/+/, '');
+
+// Optional: projects without a `gallery` render exactly as before.
+const gallery = project.gallery ?? [];
 ---
 
 <article>
@@ -61,6 +67,29 @@ const backUrl = (lang === 'lt' ? url('') : url('en')) + '#work';
       <h2>{t('case.brief', lang)}</h2>
       <p class="prose">{pick(project.brief, lang)}</p>
     </section>
+
+    {gallery.length > 0 && (
+      <section class="case__block">
+        <h2>{t('case.gallery', lang)}</h2>
+        <div class="gallery">
+          {gallery.map((img, i) => (
+            <figure class="gallery__item">
+              <a href={asset(img.src)} rel="noopener">
+                <img
+                  src={asset(img.src)}
+                  alt={pick(img.alt, lang)}
+                  width={img.w}
+                  height={img.h}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </a>
+              <figcaption>{pick(img.alt, lang)}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="case__block">
       <h2>{t('case.decisions', lang)}</h2>
